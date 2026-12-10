@@ -2,6 +2,8 @@
 
 Portfólio de Ester Lima, estudante de Análise e Desenvolvimento de Sistemas e técnica em Informática pelo IFMA. Reúne sua formação, habilidades, projetos e formas de contato.
 
+[Acessar o portfólio](https://portfolioester.vercel.app/)
+
 ## Projetos
 
 - Portflow AI
