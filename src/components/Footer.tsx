@@ -1,0 +1,3 @@
+import { Link } from 'react-router-dom';
+import { NAV_LINKS } from '../data/navigation';
+export default function Footer(){return <footer className="border-t border-border py-8 bg-bg"><div className="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4"><p className="text-muted text-sm">© {new Date().getFullYear()} <span className="text-accent font-semibold">Ester Lima</span>. Feito com paixão por tecnologia.</p><nav aria-label="Rodapé" className="flex flex-wrap justify-center gap-4">{NAV_LINKS.map(link=><Link key={link.to} to={link.to} className="text-muted hover:text-highlight text-sm">{link.label}</Link>)}</nav></div></footer>}

@@ -1,0 +1,3 @@
+import { useEffect, useState } from 'react';
+import { fetchRepositories, type Repository } from '../services/api';
+export function useRepositories(){const [result,setResult]=useState<{data:Repository[];error:string;loading:boolean}>({data:[],error:'',loading:true});const [attempt,setAttempt]=useState(0);useEffect(()=>{const controller=new AbortController();fetchRepositories(controller.signal).then(data=>{if(!controller.signal.aborted)setResult({data,error:'',loading:false});}).catch(()=>{if(!controller.signal.aborted)setResult({data:[],error:'Não foi possível consultar o GitHub agora. Tente novamente.',loading:false});});return ()=>controller.abort();},[attempt]);return {...result,retry:()=>{setResult({data:[],error:'',loading:true});setAttempt(a=>a+1);}};}
